@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <title>Quer casar comigo?</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            overflow: hidden;
+            font-family: 'Arial', sans-serif;
+            text-align: center;
+            background: linear-gradient(to right, #9e0606, #89069b);
+            color: #e20b0b;
+        }
+
+        h1 {
+            font-size: 50px;
+            margin-top: 30px;
+        }
+        p {
+            font-size: 24px;
+            margin-bottom: 20px;
+        }
+
+        img {
+            width: 200px;
+            border-radius: 50%;
+            margin: 100px 0;
+            border: 5px solid #e40707;
+        }
+
+        .buttons {
+            position: relative;
+            height: 160px;
+        }
+
+        button {
+            padding: 15px 30px;
+            font-size: 20px;
+            border: none;
+            border-radius: 10px;
+            cursor: pointer;
+            position: absolute;
+            transition: 0.3s ease;
+        }
+
+        .yes {
+            background-color: #ff3d3d;
+            color: rgb(255, 255, 255);
+            left: 40%;
+            top: 50%;
+        }
+
+        .no2 {
+            left: 20%;
+            top:  90%;
+        }
+        .no2 {
+            background-color: #ff3d3d;
+        }
+        .yes:hover {
+            background-color: #ff3d3d;
+        }
+
+        .no {
+            background-color: #ff3d3d;
+        }
+
+        .hidden-message {
+            display: none;
+            margin-top: 30px;
+            font-size: 28px;
+            animation: fadeIn 2s ease-in-out forwards;
+        }
+
+        #contador {
+            margin-top: 20px;
+            font-size: 20px;
+            color: #fff;
+        }
+
+        /* Corações animados */
+        .heart {
+            position: fixed;
+            width: 20px;
+            height: 20px;
+            background-color: rgb(43, 0, 255);
+            transform: rotate(45deg);
+            animation: fall 15s linear infinite;
+            top: -20px;
+        }
+
+        .heart::before,
+        .heart::after {
+            content: '';
+            position: absolute;
+            width: 20px;
+            height: 20px;
+            background-color: red;
+            border-radius: 50%;
+        }
+
+        .heart::before {
+            top: -10px;
+            left: 0;
+        }
+
+        .heart::after {
+            left: -10px;
+            top: 0;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(100vh) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+    </style>
+    <style>
+  body {
+    background-image: url('teste_.png');
+    background-size: cover;         
+    background-position: center;   
+    background-repeat: no-repeat;  
+  }
+</style>
+</head>
+<body>
+    <h1>Quer CASAR COMIGO? 💖</h1>
+    <p>Desde que te conheci, tudo ficou mais bonito! 💌</p>
+    <p>Muito Obrigado por ser a namorada mais linda desse mundo. Tenho sorte em ter você como namorada.</p>
+    <p>Ainda me lembro do nosso primeiro olhar,</p>
+-
+    <img src="mariane_.png" alt="Foto do casal ou imagem romântica">
+
+    <div id="contador"></div>
+
+    <div class="buttons">
+        <button class="yes" onclick="respostaSim()">Sim! 😍</button>
+        <button class="no" id="noButton">Não 😢</button>
+    </div>
+    <div> <button class ="no2"onclick="alert('VOCÊ TEM CERTEZA?')">PENSE BEM</button>
+    <div id="mensagem" class="hidden-message"></div>
+
+    <!-- Música de fundo -->
+    <audio autoplay loop>
+        <source src="Mariane - Cristiano araujo.mp3" type="audio/mpeg">
+        Seu navegador não suporta áudio.
+    </audio>
+
+    <script>
+        // Botão "Não" que foge
+        const noButton = document.getElementById('noButton');
+        noButton.addEventListener('mouseover', () => {
+            const maxX = window.innerWidth - noButton.offsetWidth;
+            const maxY = window.innerHeight - noButton.offsetHeight;    
+            const newX = Math.random() * maxX;
+            const newY = Math.random() * maxY;
+
+           
+            noButton.style.right = `${newX}px`;
+            noButton.style.top = `${newY}px`;
+        });
+        function respostaSim() {
+            document.getElementById('mensagem').style.display = 'block';
+            document.getElementById('mensagem').innerHTML = 'Minha parceira para toda a minha vida ❤️😍!';
+        }
+
+        // Contador //
+        const dataInicio = new Date("2023-12-17"); // Altere para a data especial de vocês
+        const hoje = new Date();
+        const diffTempo = hoje - dataInicio;
+        const diffDias = Math.floor(diffTempo / (10));
+        document.getElementById('contador').innerText = `Estamos juntos há ${diffDias} dias! 🥰`;
+
+        // Efeitos de coração
+        setInterval(() => {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.style.left = `${Math.random() * 100}vw`;
+            heart.style.animationDuration = `${Math.random() * 3 + 2}s`;
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), 5000);
+        }, 300);
+    </script>
+</body>
+</html>
